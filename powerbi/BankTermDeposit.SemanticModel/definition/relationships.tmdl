@@ -1,0 +1,19 @@
+relationship job
+	fromColumn: fact_contacts.job
+	toColumn: dim_job.job
+
+relationship education
+	fromColumn: fact_contacts.education
+	toColumn: dim_education.education
+
+relationship contact
+	fromColumn: fact_contacts.contact
+	toColumn: dim_contact.contact
+
+relationship month
+	fromColumn: fact_contacts.month_label
+	toColumn: dim_month.month_label
+
+relationship date
+	fromColumn: fact_contacts.month_label
+	toColumn: dim_date.month_label

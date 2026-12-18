@@ -1,0 +1,67 @@
+# Term deposit measures
+# Author: Chitrang
+# All measures use fact_contacts. Conversion is subscriptions divided by contacts.
+
+Contacts = COUNTROWS ( fact_contacts )
+// Number of campaign contacts in the current filter.
+
+Subscriptions = SUM ( fact_contacts[subscribed] )
+// Clients who subscribed a term deposit.
+
+Conversion Rate = DIVIDE ( [Subscriptions], [Contacts] )
+// Share of contacts that ended in a subscription.
+
+Contacts Prior Year =
+CALCULATE ( [Contacts], fact_contacts[campaign_year] = MAX ( fact_contacts[campaign_year] ) - 1 )
+// Contacts in the previous campaign year.
+
+Subscriptions Prior Year =
+CALCULATE ( [Subscriptions], fact_contacts[campaign_year] = MAX ( fact_contacts[campaign_year] ) - 1 )
+
+Conversion Prior Year = DIVIDE ( [Subscriptions Prior Year], [Contacts Prior Year] )
+
+Conversion YoY = [Conversion Rate] - [Conversion Prior Year]
+// Point change in conversion versus the prior campaign year.
+
+Contacts MoM =
+VAR CurrentMonth = MAX ( dim_month[month_key] )
+RETURN
+CALCULATE ( [Contacts], dim_month[month_key] = CurrentMonth - 1 )
+// Contacts in the previous month key. Month keys follow campaign order.
+
+Conversion MoM =
+VAR PriorContacts = [Contacts MoM]
+VAR PriorSubs =
+    CALCULATE ( [Subscriptions], dim_month[month_key] = MAX ( dim_month[month_key] ) - 1 )
+RETURN
+[Conversion Rate] - DIVIDE ( PriorSubs, PriorContacts )
+
+Running Subscriptions =
+CALCULATE (
+    [Subscriptions],
+    FILTER ( ALLSELECTED ( dim_month ), dim_month[month_key] <= MAX ( dim_month[month_key] ) )
+)
+// Cumulative subscriptions through the selected month.
+
+Share of Subscriptions = DIVIDE ( [Subscriptions], CALCULATE ( [Subscriptions], ALLSELECTED ( fact_contacts ) ) )
+// Subscriptions in the current slice as a share of the filtered total.
+
+Job Rank = RANKX ( ALLSELECTED ( dim_job ), [Conversion Rate], , DESC, DENSE )
+// Rank of the job by conversion rate.
+
+Moving Average Conversion =
+AVERAGEX (
+    FILTER (
+        ALLSELECTED ( dim_month ),
+        dim_month[month_key] <= MAX ( dim_month[month_key] )
+            && dim_month[month_key] > MAX ( dim_month[month_key] ) - 3
+    ),
+    [Conversion Rate]
+)
+// Three-month moving average of conversion.
+
+Cellular Conversion =
+CALCULATE ( [Conversion Rate], fact_contacts[contact] = "cellular" )
+
+Prior Success Conversion =
+CALCULATE ( [Conversion Rate], fact_contacts[poutcome] = "success" )

@@ -1,0 +1,18 @@
+table dim_job
+
+	column job_key
+		dataType: int64
+		sourceColumn: job_key
+
+	column job
+		dataType: string
+		sourceColumn: job
+
+	partition dim_job = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\bank-term-deposit-analytics\\powerbi\\csv\\dim_job.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted

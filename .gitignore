@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.vercel
+.env*
+data/raw/extracted/
+data/raw/bank-additional.zip
+dashboard/.vercel

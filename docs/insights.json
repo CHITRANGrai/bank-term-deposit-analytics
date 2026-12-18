@@ -1,0 +1,390 @@
+{
+  "rows": 41188,
+  "subscriptions": 4640,
+  "conversion": 0.11265417111780131,
+  "median_age": 38.0,
+  "median_duration_sec": 180.0,
+  "cellular_contacts": 26144,
+  "telephone_contacts": 15044,
+  "cellular_conversion": 0.14737607099143207,
+  "telephone_conversion": 0.05231321457059293,
+  "prior_success_contacts": 1373,
+  "prior_success_conversion": 0.651128914785142,
+  "no_prior_conversion": 0.08832213255349661,
+  "student_conversion": 0.3142857142857143,
+  "retired_conversion": 0.25232558139534883,
+  "blue_collar_conversion": 0.06894315971471796,
+  "model_auc_no_duration": 0.8047630324599111,
+  "model_auc_with_duration": 0.9430759926483077,
+  "model_holdout_rows": 10297,
+  "by_job": [
+    {
+      "job": "student",
+      "contacts": 875,
+      "subscriptions": 275,
+      "conversion": 0.3142857142857143
+    },
+    {
+      "job": "retired",
+      "contacts": 1720,
+      "subscriptions": 434,
+      "conversion": 0.25232558139534883
+    },
+    {
+      "job": "unemployed",
+      "contacts": 1014,
+      "subscriptions": 144,
+      "conversion": 0.14201183431952663
+    },
+    {
+      "job": "admin.",
+      "contacts": 10422,
+      "subscriptions": 1352,
+      "conversion": 0.12972558050278257
+    },
+    {
+      "job": "management",
+      "contacts": 2924,
+      "subscriptions": 328,
+      "conversion": 0.1121751025991792
+    },
+    {
+      "job": "unknown",
+      "contacts": 330,
+      "subscriptions": 37,
+      "conversion": 0.11212121212121212
+    },
+    {
+      "job": "technician",
+      "contacts": 6743,
+      "subscriptions": 730,
+      "conversion": 0.10826041821147857
+    },
+    {
+      "job": "self-employed",
+      "contacts": 1421,
+      "subscriptions": 149,
+      "conversion": 0.10485573539760731
+    },
+    {
+      "job": "housemaid",
+      "contacts": 1060,
+      "subscriptions": 106,
+      "conversion": 0.1
+    },
+    {
+      "job": "entrepreneur",
+      "contacts": 1456,
+      "subscriptions": 124,
+      "conversion": 0.08516483516483517
+    },
+    {
+      "job": "services",
+      "contacts": 3969,
+      "subscriptions": 323,
+      "conversion": 0.08138070042831948
+    },
+    {
+      "job": "blue-collar",
+      "contacts": 9254,
+      "subscriptions": 638,
+      "conversion": 0.06894315971471796
+    }
+  ],
+  "by_month": [
+    {
+      "campaign_year": 2008,
+      "month": "may",
+      "contacts": 7763,
+      "subscriptions": 240,
+      "conversion": 0.030915883034909185
+    },
+    {
+      "campaign_year": 2008,
+      "month": "jun",
+      "contacts": 4374,
+      "subscriptions": 188,
+      "conversion": 0.04298125285779607
+    },
+    {
+      "campaign_year": 2008,
+      "month": "jul",
+      "contacts": 6685,
+      "subscriptions": 407,
+      "conversion": 0.06088257292445774
+    },
+    {
+      "campaign_year": 2008,
+      "month": "aug",
+      "contacts": 5175,
+      "subscriptions": 271,
+      "conversion": 0.05236714975845411
+    },
+    {
+      "campaign_year": 2008,
+      "month": "oct",
+      "contacts": 67,
+      "subscriptions": 42,
+      "conversion": 0.6268656716417911
+    },
+    {
+      "campaign_year": 2008,
+      "month": "nov",
+      "contacts": 3616,
+      "subscriptions": 190,
+      "conversion": 0.05254424778761062
+    },
+    {
+      "campaign_year": 2008,
+      "month": "dec",
+      "contacts": 10,
+      "subscriptions": 1,
+      "conversion": 0.1
+    },
+    {
+      "campaign_year": 2009,
+      "month": "mar",
+      "contacts": 282,
+      "subscriptions": 126,
+      "conversion": 0.44680851063829785
+    },
+    {
+      "campaign_year": 2009,
+      "month": "apr",
+      "contacts": 2458,
+      "subscriptions": 442,
+      "conversion": 0.17982099267697316
+    },
+    {
+      "campaign_year": 2009,
+      "month": "may",
+      "contacts": 5794,
+      "subscriptions": 524,
+      "conversion": 0.09043838453572661
+    },
+    {
+      "campaign_year": 2009,
+      "month": "jun",
+      "contacts": 715,
+      "subscriptions": 264,
+      "conversion": 0.36923076923076925
+    },
+    {
+      "campaign_year": 2009,
+      "month": "jul",
+      "contacts": 178,
+      "subscriptions": 66,
+      "conversion": 0.3707865168539326
+    },
+    {
+      "campaign_year": 2009,
+      "month": "aug",
+      "contacts": 770,
+      "subscriptions": 264,
+      "conversion": 0.34285714285714286
+    },
+    {
+      "campaign_year": 2009,
+      "month": "sep",
+      "contacts": 267,
+      "subscriptions": 106,
+      "conversion": 0.3970037453183521
+    },
+    {
+      "campaign_year": 2009,
+      "month": "oct",
+      "contacts": 447,
+      "subscriptions": 180,
+      "conversion": 0.40268456375838924
+    },
+    {
+      "campaign_year": 2009,
+      "month": "nov",
+      "contacts": 357,
+      "subscriptions": 168,
+      "conversion": 0.47058823529411764
+    },
+    {
+      "campaign_year": 2009,
+      "month": "dec",
+      "contacts": 172,
+      "subscriptions": 88,
+      "conversion": 0.5116279069767442
+    },
+    {
+      "campaign_year": 2010,
+      "month": "mar",
+      "contacts": 264,
+      "subscriptions": 150,
+      "conversion": 0.5681818181818182
+    },
+    {
+      "campaign_year": 2010,
+      "month": "apr",
+      "contacts": 174,
+      "subscriptions": 97,
+      "conversion": 0.5574712643678161
+    },
+    {
+      "campaign_year": 2010,
+      "month": "may",
+      "contacts": 212,
+      "subscriptions": 122,
+      "conversion": 0.5754716981132075
+    },
+    {
+      "campaign_year": 2010,
+      "month": "jun",
+      "contacts": 229,
+      "subscriptions": 107,
+      "conversion": 0.4672489082969432
+    },
+    {
+      "campaign_year": 2010,
+      "month": "jul",
+      "contacts": 311,
+      "subscriptions": 176,
+      "conversion": 0.5659163987138264
+    },
+    {
+      "campaign_year": 2010,
+      "month": "aug",
+      "contacts": 233,
+      "subscriptions": 120,
+      "conversion": 0.5150214592274678
+    },
+    {
+      "campaign_year": 2010,
+      "month": "sep",
+      "contacts": 303,
+      "subscriptions": 150,
+      "conversion": 0.49504950495049505
+    },
+    {
+      "campaign_year": 2010,
+      "month": "oct",
+      "contacts": 204,
+      "subscriptions": 93,
+      "conversion": 0.45588235294117646
+    },
+    {
+      "campaign_year": 2010,
+      "month": "nov",
+      "contacts": 128,
+      "subscriptions": 58,
+      "conversion": 0.453125
+    }
+  ],
+  "by_year": [
+    {
+      "campaign_year": 2008,
+      "contacts": 27690,
+      "subscriptions": 1339,
+      "conversion": 0.04835680751173709
+    },
+    {
+      "campaign_year": 2009,
+      "contacts": 11440,
+      "subscriptions": 2228,
+      "conversion": 0.19475524475524475
+    },
+    {
+      "campaign_year": 2010,
+      "contacts": 2058,
+      "subscriptions": 1073,
+      "conversion": 0.5213799805636541
+    }
+  ],
+  "by_contact": [
+    {
+      "contact": "cellular",
+      "contacts": 26144,
+      "subscriptions": 3853,
+      "conversion": 0.14737607099143207
+    },
+    {
+      "contact": "telephone",
+      "contacts": 15044,
+      "subscriptions": 787,
+      "conversion": 0.05231321457059293
+    }
+  ],
+  "by_outcome": [
+    {
+      "poutcome": "failure",
+      "contacts": 4252,
+      "subscriptions": 605,
+      "conversion": 0.1422859830667921
+    },
+    {
+      "poutcome": "nonexistent",
+      "contacts": 35563,
+      "subscriptions": 3141,
+      "conversion": 0.08832213255349661
+    },
+    {
+      "poutcome": "success",
+      "contacts": 1373,
+      "subscriptions": 894,
+      "conversion": 0.651128914785142
+    }
+  ],
+  "by_education": [
+    {
+      "education": "illiterate",
+      "contacts": 18,
+      "subscriptions": 4,
+      "conversion": 0.2222222222222222
+    },
+    {
+      "education": "unknown",
+      "contacts": 1731,
+      "subscriptions": 251,
+      "conversion": 0.14500288850375506
+    },
+    {
+      "education": "university.degree",
+      "contacts": 12168,
+      "subscriptions": 1670,
+      "conversion": 0.13724523339907954
+    },
+    {
+      "education": "professional.course",
+      "contacts": 5243,
+      "subscriptions": 595,
+      "conversion": 0.11348464619492657
+    },
+    {
+      "education": "high.school",
+      "contacts": 9515,
+      "subscriptions": 1031,
+      "conversion": 0.10835522858644246
+    },
+    {
+      "education": "basic.4y",
+      "contacts": 4176,
+      "subscriptions": 428,
+      "conversion": 0.1024904214559387
+    },
+    {
+      "education": "basic.6y",
+      "contacts": 2292,
+      "subscriptions": 188,
+      "conversion": 0.08202443280977312
+    },
+    {
+      "education": "basic.9y",
+      "contacts": 6045,
+      "subscriptions": 473,
+      "conversion": 0.0782464846980976
+    }
+  ],
+  "unknown_counts": {
+    "job": 330,
+    "marital": 80,
+    "education": 1731,
+    "default": 8597,
+    "housing": 990,
+    "loan": 990
+  }
+}

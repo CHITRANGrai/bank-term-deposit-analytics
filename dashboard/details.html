@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact details · Chitrang</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Contact details</h1>
+      <p class="sub">Search, sort and export the filtered contacts.</p>
+    </div>
+    <nav>
+      <a href="index.html">Executive</a>
+      <a href="drill.html">Drill-down</a>
+      <a class="active" href="details.html">Details</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <div id="loading" class="loading">Loading campaign contacts…</div>
+    <div id="app" hidden>
+      <section class="filters">
+        <label>Year<select id="year"></select></label>
+        <label>Job<select id="job"></select></label>
+        <label>Contact<select id="contact"></select></label>
+        <label>Education<select id="education"></select></label>
+        <label>Previous outcome<select id="poutcome"></select></label>
+        <label>Search<input id="search" type="search" placeholder="Job, education, month"></label>
+      </section>
+      <p><button id="export" type="button">Export CSV</button> <span id="count"></span></p>
+      <div class="card" style="overflow:auto">
+        <table>
+          <thead>
+            <tr>
+              <th data-key="contact_id">ID</th>
+              <th data-key="age">Age</th>
+              <th data-key="job">Job</th>
+              <th data-key="education">Education</th>
+              <th data-key="contact">Contact</th>
+              <th data-key="month">Month</th>
+              <th data-key="campaign_year">Year</th>
+              <th data-key="duration">Duration</th>
+              <th data-key="poutcome">Previous</th>
+              <th data-key="subscribed">Subscribed</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <footer>Built by Chitrang · <a href="https://github.com/CHITRANGrai/bank-term-deposit-analytics">GitHub</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>

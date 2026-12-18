@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drill-down · Chitrang</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Drill-down</h1>
+      <p class="sub">Conversion by education, marital status and previous outcome.</p>
+    </div>
+    <nav>
+      <a href="index.html">Executive</a>
+      <a class="active" href="drill.html">Drill-down</a>
+      <a href="details.html">Details</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <div id="loading" class="loading">Loading campaign contacts…</div>
+    <div id="app" hidden>
+      <section class="filters">
+        <label>Year<select id="year"></select></label>
+        <label>Job<select id="job"></select></label>
+        <label>Contact<select id="contact"></select></label>
+        <label>Education<select id="education"></select></label>
+        <label>Previous outcome<select id="poutcome"></select></label>
+      </section>
+      <div id="chip" class="chip" hidden></div>
+      <section class="grid">
+        <div class="card"><div id="eduChart" class="chart"></div></div>
+        <div class="card"><div id="maritalChart" class="chart"></div></div>
+      </section>
+      <section class="grid">
+        <div class="card"><div id="outcomeChart" class="chart"></div></div>
+        <div class="card"><div id="ageChart" class="chart"></div></div>
+      </section>
+    </div>
+  </main>
+  <footer>Built by Chitrang · <a href="https://github.com/CHITRANGrai/bank-term-deposit-analytics">GitHub</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>

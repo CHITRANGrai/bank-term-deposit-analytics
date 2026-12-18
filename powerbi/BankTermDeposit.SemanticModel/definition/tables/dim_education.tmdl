@@ -1,0 +1,18 @@
+table dim_education
+
+	column education_key
+		dataType: int64
+		sourceColumn: education_key
+
+	column education
+		dataType: string
+		sourceColumn: education
+
+	partition dim_education = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\bank-term-deposit-analytics\\powerbi\\csv\\dim_education.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted

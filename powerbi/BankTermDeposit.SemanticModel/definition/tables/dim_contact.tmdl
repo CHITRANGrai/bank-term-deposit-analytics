@@ -1,0 +1,18 @@
+table dim_contact
+
+	column contact_key
+		dataType: int64
+		sourceColumn: contact_key
+
+	column contact
+		dataType: string
+		sourceColumn: contact
+
+	partition dim_contact = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\bank-term-deposit-analytics\\powerbi\\csv\\dim_contact.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted
