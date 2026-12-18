@@ -26,7 +26,7 @@ Prioritise clients with a successful previous campaign, and prefer cellular cont
 
 ## Dashboard
 
-Live demo: pending deployment
+Live demo: https://bank-term-deposit-analytics.vercel.app
 
 The dashboard has an executive page, a drill-down page and a details page with search, sort and CSV export. Filters update every chart. Clicking a bar filters the other charts.
 
