@@ -1,0 +1,18 @@
+table 'Axis3'
+	lineageTag: c5776ca8-9e69-522f-ba46-7773f1c9455a
+
+	column 'Channel'
+		dataType: string
+		lineageTag: c3e9aab4-5045-5a67-b018-922975a3223e
+		summarizeBy: none
+		sourceColumn: Channel
+
+	partition 'Axis3' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\bank-term-deposit-analytics\powerbi\Published\csv\Axis3.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Channel", type text}}, "en-US")
+			in
+				Typed

@@ -1,0 +1,87 @@
+[
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Conversion], \"m1\", [Contacts], \"m2\", [Subscriptions], \"m3\", [Mean call seconds], \"m4\", [Mean attempts], \"m5\", [Median age], \"m6\", [Total call seconds], \"m7\", [Prior contacts], \"m8\", [Average age], \"m9\", [Median duration], \"m10\", [Max attempts], \"m11\", [Occupations]))",
+    "expected": [
+      0.11265417111780131,
+      41188.0,
+      4640.0,
+      258.2850101971448,
+      2.567592502670681,
+      38.0,
+      10638243.0,
+      7124.0,
+      40.02406040594348,
+      180.0,
+      56.0,
+      12.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Conversion], \"m1\", [Contacts], \"m2\", [Subscriptions], \"m3\", [Mean call seconds], \"m4\", [Mean attempts], \"m5\", [Median age], \"m6\", [Total call seconds], \"m7\", [Prior contacts], \"m8\", [Average age], \"m9\", [Median duration], \"m10\", [Max attempts], \"m11\", [Occupations]), Axis1[Campaign year] = 2008)",
+    "expected": [
+      0.04835680751173709,
+      27690.0,
+      1339.0,
+      252.33513903936438,
+      2.799313831708198,
+      39.0,
+      6987160.0,
+      736.0,
+      40.1950523654749,
+      171.0,
+      56.0,
+      12.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Conversion], \"m1\", [Contacts], \"m2\", [Subscriptions], \"m3\", [Mean call seconds], \"m4\", [Mean attempts], \"m5\", [Median age], \"m6\", [Total call seconds], \"m7\", [Prior contacts], \"m8\", [Average age], \"m9\", [Median duration], \"m10\", [Max attempts], \"m11\", [Occupations]), Axis2[Occupation] = \"admin.\")",
+    "expected": [
+      0.12972558050278257,
+      10422.0,
+      1352.0,
+      254.31212819036654,
+      2.623488773747841,
+      36.0,
+      2650441.0,
+      1970.0,
+      38.18729610439455,
+      175.0,
+      56.0,
+      1.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Conversion], \"m1\", [Contacts], \"m2\", [Subscriptions], \"m3\", [Mean call seconds], \"m4\", [Mean attempts], \"m5\", [Median age], \"m6\", [Total call seconds], \"m7\", [Prior contacts], \"m8\", [Average age], \"m9\", [Median duration], \"m10\", [Max attempts], \"m11\", [Occupations]), Axis3[Channel] = \"cellular\")",
+    "expected": [
+      0.14737607099143207,
+      26144.0,
+      3853.0,
+      263.5278457772338,
+      2.405026009791922,
+      38.0,
+      6889672.0,
+      6611.0,
+      39.96855875152999,
+      182.0,
+      43.0,
+      12.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Conversion], \"m1\", [Contacts], \"m2\", [Subscriptions], \"m3\", [Mean call seconds], \"m4\", [Mean attempts], \"m5\", [Median age], \"m6\", [Total call seconds], \"m7\", [Prior contacts], \"m8\", [Average age], \"m9\", [Median duration], \"m10\", [Max attempts], \"m11\", [Occupations]), Axis4[Prior result] = \"nonexistent\")",
+    "expected": [
+      0.08832213255349661,
+      35563.0,
+      3141.0,
+      257.08219216601526,
+      2.664145319573714,
+      38.0,
+      9142614.0,
+      0.0,
+      39.956190422630264,
+      177.0,
+      56.0,
+      12.0
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+relationship 392e6d84-38c8-50e2-b76d-27af1c3acb02
+	fromColumn: Activity.'Campaign year'
+	toColumn: Axis1.'Campaign year'
+
+relationship dc9aaeee-8dc9-5e6c-a862-9d9e7d9d07c4
+	fromColumn: Activity.'Occupation'
+	toColumn: Axis2.'Occupation'
+
+relationship e4545f11-8dcf-59b4-a387-3e542ac66f39
+	fromColumn: Activity.'Channel'
+	toColumn: Axis3.'Channel'
+
+relationship 2431bfae-31f2-5279-b8eb-749d589b5ff8
+	fromColumn: Activity.'Prior result'
+	toColumn: Axis4.'Prior result'

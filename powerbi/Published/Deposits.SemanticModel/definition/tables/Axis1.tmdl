@@ -1,0 +1,18 @@
+table 'Axis1'
+	lineageTag: d073e653-5bd8-583a-9144-01a4fa94e9d3
+
+	column 'Campaign year'
+		dataType: int64
+		lineageTag: 15a8bee5-f36d-5d0e-b607-2790d40f2430
+		summarizeBy: none
+		sourceColumn: Campaign year
+
+	partition 'Axis1' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\bank-term-deposit-analytics\powerbi\Published\csv\Axis1.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Campaign year", Int64.Type}}, "en-US")
+			in
+				Typed

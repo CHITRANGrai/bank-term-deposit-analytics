@@ -1,0 +1,120 @@
+table 'Activity'
+	lineageTag: 733922d4-aa13-54d7-823d-fe9acb7c6cda
+
+	measure 'Conversion' = AVERAGE(Activity[Subscription flag])
+		formatString: 0.00%
+		lineageTag: e5e2baa2-68d9-5e5e-babb-3064cccea987
+
+	measure 'Contacts' = COUNTROWS(Activity)
+		formatString: #,0
+		lineageTag: c36c07cb-736b-579d-9949-6f76b98f6315
+
+	measure 'Subscriptions' = SUM(Activity[Subscription flag])
+		formatString: #,0
+		lineageTag: 2ba21120-eac7-5bf7-af70-936e59d8c9be
+
+	measure 'Mean call seconds' = AVERAGE(Activity[Call seconds])
+		formatString: #,0.00
+		lineageTag: 2e29f3b1-3837-5243-93b1-f3b3d8932045
+
+	measure 'Mean attempts' = AVERAGE(Activity[Attempts])
+		formatString: #,0.00
+		lineageTag: 7bff4181-908d-5528-bd53-f9df89695984
+
+	measure 'Median age' = MEDIAN(Activity[Age])
+		formatString: #,0
+		lineageTag: ec42e833-7061-5ffd-bbac-0910515be833
+
+	measure 'Total call seconds' = SUM(Activity[Call seconds])
+		formatString: #,0
+		lineageTag: 0468d68f-e845-5ba2-86b0-6d5f816a0ed6
+
+	measure 'Prior contacts' = SUM(Activity[Prior calls])
+		formatString: #,0
+		lineageTag: 96618e3d-93e7-5953-b5ed-ade8a16fb8f0
+
+	measure 'Average age' = AVERAGE(Activity[Age])
+		formatString: #,0.00
+		lineageTag: ed6d5656-4874-5939-a450-e673f55c5489
+
+	measure 'Median duration' = MEDIAN(Activity[Call seconds])
+		formatString: #,0
+		lineageTag: d2f34868-60de-5839-8de3-f1247ec64dc7
+
+	measure 'Max attempts' = MAX(Activity[Attempts])
+		formatString: #,0
+		lineageTag: b096902b-e1a9-534d-bb13-b007a1ec5315
+
+	measure 'Occupations' = DISTINCTCOUNT(Activity[Occupation])
+		formatString: #,0
+		lineageTag: ee798db6-4cb6-56c6-8a71-70b1978e12ec
+
+	column 'Record'
+		dataType: int64
+		lineageTag: f26fa7d0-a5f1-5a1a-8e4f-fb4198ea1d14
+		summarizeBy: none
+		sourceColumn: Record
+
+	column 'Campaign year'
+		dataType: int64
+		lineageTag: b5da6a95-68c5-5d13-a3ef-80b751a83ea4
+		summarizeBy: none
+		sourceColumn: Campaign year
+
+	column 'Occupation'
+		dataType: string
+		lineageTag: 7bffa6a2-5383-5e79-b5e0-dffab16d7d50
+		summarizeBy: none
+		sourceColumn: Occupation
+
+	column 'Channel'
+		dataType: string
+		lineageTag: 278dda1a-56b6-5ab7-bfda-3802814c6afa
+		summarizeBy: none
+		sourceColumn: Channel
+
+	column 'Prior result'
+		dataType: string
+		lineageTag: 28b9fe03-99da-5e1b-9ba3-dff5f7f05684
+		summarizeBy: none
+		sourceColumn: Prior result
+
+	column 'Age'
+		dataType: int64
+		lineageTag: 5917ace1-a791-57ba-9e76-abe2bdc98506
+		summarizeBy: none
+		sourceColumn: Age
+
+	column 'Attempts'
+		dataType: int64
+		lineageTag: eea72af2-170a-5daf-a217-2420530ff017
+		summarizeBy: none
+		sourceColumn: Attempts
+
+	column 'Call seconds'
+		dataType: int64
+		lineageTag: b73c0815-1f36-5193-821b-e3d33b9f78b3
+		summarizeBy: none
+		sourceColumn: Call seconds
+
+	column 'Prior calls'
+		dataType: int64
+		lineageTag: 58aa2c0a-4718-52b5-8905-184b7e58e485
+		summarizeBy: none
+		sourceColumn: Prior calls
+
+	column 'Subscription flag'
+		dataType: int64
+		lineageTag: 2c8dddb9-946c-52cd-90f3-b0b385f1d895
+		summarizeBy: none
+		sourceColumn: Subscription flag
+
+	partition 'Activity' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\bank-term-deposit-analytics\powerbi\Published\csv\Activity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Record", Int64.Type}, {"Campaign year", Int64.Type}, {"Occupation", type text}, {"Channel", type text}, {"Prior result", type text}, {"Age", Int64.Type}, {"Attempts", Int64.Type}, {"Call seconds", Int64.Type}, {"Prior calls", Int64.Type}, {"Subscription flag", Int64.Type}}, "en-US")
+			in
+				Typed
